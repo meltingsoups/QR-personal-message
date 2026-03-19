@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Message</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #74A5BE
+            font-family: Anton sans-serif;
+        }
+
+        #message {
+            color: #750608; 
+            font-size: 48px;
+            font-weight: 900;
+            text-align: center;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div id="message"></div>
+
+
+    <script>
+
+        const messages = [
+
+            "Je betekent meer voor me dan je denkt.",
+            "Ik ben trots op je.",
+            "Blijf doorgaan, je komt er.",
+            "Vandaag wordt een goede dag.",
+            "Je doet het beter dan je zelf ziet.",
+            "Je mag trots zijn op jezelf.",
+            "Rustig ademhalen, alles komt goed.",
+            "Je bent belangrijk.",
+            "Vertrouw op jezelf.",
+            "Je staat op de goede weg.",
+            "Je hoeft het niet perfect te doen.",
+            "Je maakt mijn leven beter.",
+            "Blijf bouwen aan jezelf.",
+            "Je kan dit echt.",
+            "Je bent sterker dan je denkt."
+
+        ];
+
+
+        // vorige zin opslaan
+        let lastMessage = localStorage.getItem("lastMessage");
+
+
+        let randomMessage;
+
+
+        do {
+
+            randomMessage =
+                messages[Math.floor(Math.random() * messages.length)];
+
+        } while (randomMessage === lastMessage);
+
+
+        localStorage.setItem("lastMessage", randomMessage);
+
+
+        document.getElementById("message").innerText = randomMessage;
+
+
+    </script>
+
+
+</body>
+
+</html>
